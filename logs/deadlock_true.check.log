@@ -1,0 +1,66 @@
+##### 1차 (2026-12-25 22:11:49) #####
+$ ps -ef | grep agent-leak-app
+agent    11146 11145  0 22:10 pts/2    00:00:00 sh -c timeout --foreground 180 bin/agent-leak-app
+agent    11147 11146  0 22:10 pts/2    00:00:00 timeout --foreground 180 bin/agent-leak-app
+agent    11148 11147  0 22:10 pts/2    00:00:00 bin/agent-leak-app
+agent    11152 11148  0 22:10 pts/2    00:00:00 bin/agent-leak-app
+
+$ ps -L -p 11152 -o pid,tid,stat,time,pcpu,rss,wchan:20,comm
+  PID   TID STAT     TIME %CPU   RSS WCHAN                COMMAND
+11152 11152 SNl+ 00:00:00  0.1 18520 futex_wait           agent-leak-app
+11152 11211 SNl+ 00:00:00  0.0 18520 futex_wait           agent-leak-app
+11152 11212 SNl+ 00:00:00  0.0 18520 futex_wait           agent-leak-app
+
+$ top -H -b -n 1 -p 11152
+top - 22:11:50 up 19 min,  0 user,  load average: 0.05, 0.10, 0.08
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   8023.5 total,   7637.9 free,    403.3 used,    219.7 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   7620.2 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+11152 agent     30  10  171632  18520   9884 S   0.0   0.2   0:00.07 agent-lea+
+11211 agent     30  10  171632  18520   9884 S   0.0   0.2   0:00.00 agent-lea+
+11212 agent     30  10  171632  18520   9884 S   0.0   0.2   0:00.00 agent-lea+
+
+스레드별 누적 CPU 시간(ns) / 대기 중인 시스템 콜 번호와 첫 번째 인자
+TID 11152  78214350  202 0x7fb6a0000b70
+TID 11211  1473468  202 0x3cc79830
+TID 11212  774359  202 0x3cc66390
+
+$ stat -c '%y %s bytes' logs/app/agent_app.log
+2026-12-25 22:10:59.037010792 +0900 1517 bytes
+
+##### 2차 (60초 뒤) (2026-12-25 22:12:50) #####
+$ ps -ef | grep agent-leak-app
+agent    11146 11145  0 22:10 pts/2    00:00:00 sh -c timeout --foreground 180 bin/agent-leak-app
+agent    11147 11146  0 22:10 pts/2    00:00:00 timeout --foreground 180 bin/agent-leak-app
+agent    11148 11147  0 22:10 pts/2    00:00:00 bin/agent-leak-app
+agent    11152 11148  0 22:10 pts/2    00:00:00 bin/agent-leak-app
+
+$ ps -L -p 11152 -o pid,tid,stat,time,pcpu,rss,wchan:20,comm
+  PID   TID STAT     TIME %CPU   RSS WCHAN                COMMAND
+11152 11152 SNl+ 00:00:00  0.0 18520 futex_wait           agent-leak-app
+11152 11211 SNl+ 00:00:00  0.0 18520 futex_wait           agent-leak-app
+11152 11212 SNl+ 00:00:00  0.0 18520 futex_wait           agent-leak-app
+
+$ top -H -b -n 1 -p 11152
+top - 22:12:50 up 20 min,  0 user,  load average: 0.05, 0.09, 0.08
+Threads:   3 total,   0 running,   3 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   8023.5 total,   7644.7 free,    404.1 used,    212.1 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   7619.4 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+11152 agent     30  10  171632  18520   9884 S   0.0   0.2   0:00.07 agent-lea+
+11211 agent     30  10  171632  18520   9884 S   0.0   0.2   0:00.00 agent-lea+
+11212 agent     30  10  171632  18520   9884 S   0.0   0.2   0:00.00 agent-lea+
+
+스레드별 누적 CPU 시간(ns) / 대기 중인 시스템 콜 번호와 첫 번째 인자
+TID 11152  78214350  202 0x7fb6a0000b70
+TID 11211  1473468  202 0x3cc79830
+TID 11212  774359  202 0x3cc66390
+
+$ stat -c '%y %s bytes' logs/app/agent_app.log
+2026-12-25 22:10:59.037010792 +0900 1517 bytes
+

@@ -1,0 +1,51 @@
+Script started on 2026-12-25 22:08:58+09:00 [COMMAND="timeout --foreground 0 bin/agent-leak-app" TERM="tmux-256color" TTY="/dev/pts/0" COLUMNS="165" LINES="29"]
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent' (uid=30033)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent/codyssey-agent-leak/logs/app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=256MB, CPU_MAX_OCCUPY=50%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 22:08:58,742 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 22:08:58,742 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 256MB 		[ WARNING: Recommend Over 256MB ]
+ [ CPU    ] Limit: 50%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 22:09:00,761 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-12-25 22:09:03,787 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-12-25 22:09:06,816 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-12-25 22:09:09,861 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-12-25 22:09:12,905 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-12-25 22:09:15,941 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-12-25 22:09:18,966 [INFO] [MemoryWorker] Current Heap: 175MB
+2026-12-25 22:09:21,988 [INFO] [MemoryWorker] Current Heap: 200MB
+2026-12-25 22:09:25,022 [INFO] [MemoryWorker] Current Heap: 225MB
+2026-12-25 22:09:28,049 [INFO] [MemoryWorker] Current Heap: 250MB
+2026-12-25 22:09:31,076 [INFO] [MemoryWorker] Current Heap: 275MB
+2026-12-25 22:09:31,077 [CRITICAL] [MemoryGuard] Memory limit exceeded (275MB >= 256MB) / (Recommend Over 256MB)
+2026-12-25 22:09:31,077 [CRITICAL] [MemoryGuard] Self-terminating process 9595 to prevent system instability.
+
+
+>>> [SYSTEM] SELF-TERMINATED (Memory Limit Exceeded) <<<
+
+Killed
+
+Script done on 2026-12-25 22:09:31+09:00 [COMMAND_EXIT_CODE="137"]
+[run.sh] oom_256_1 종료코드=137 실행시간=33초

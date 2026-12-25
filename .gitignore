@@ -1,0 +1,5 @@
+bin/
+api_keys/
+upload_files/
+logs/app/
+.DS_Store
