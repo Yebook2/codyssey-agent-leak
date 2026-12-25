@@ -12,13 +12,18 @@
 
 설정을 바꾼 뒤에는 셋 다 정해 둔 시간(3~5분) 동안 죽거나 멈추지 않았다.
 
+같이 터지면 뭐부터 볼지, 경보는 어떻게 걸었는지는 [우선순위와 재발 방지](reports/04_followup.md)에 적었다. 경보가 울렸을 때 따라 할 순서는 [runbook](docs/runbook.md)에 있다.
+
 ## 파일
 
 ```
-reports/                    리포트 3건
+reports/                    리포트 3건, 우선순위와 재발 방지
+docs/runbook.md             경보가 울렸을 때 할 일
 scripts/run.sh              환경변수를 맞춰서 앱 실행
 scripts/monitor.sh          CPU, 메모리 기록
 scripts/deadlock_check.sh   멈춘 프로세스 상태를 60초 간격으로 두 번 확인
+scripts/watch.sh            죽거나 멈추기 전에 경보
+scripts/thread_dump.sh      멈춘 프로세스의 스레드 스택 저장
 scripts/plot.py             로그로 그래프 그리기
 logs/                       실행할 때마다 남긴 로그
 images/                     실행 화면, 그래프
@@ -31,6 +36,7 @@ images/                     실행 화면, 그래프
 - `.monitor.log`: monitor.sh 결과
 - `.top.log`: `top -b -d 0.1` 결과 (CPU만)
 - `.check.log`: deadlock_check.sh 결과
+- `.watch.log`, `.stack.log`: watch.sh 경보 기록과 그때 저장된 스레드 덤프
 
 받은 실행 파일과 키 파일은 올리지 않았다.
 
@@ -57,6 +63,18 @@ chmod +x bin/agent-leak-app
 ```
 
 같은 이름으로 다시 돌리면 로그를 덮어쓴다.
+
+monitor.sh는 기본 1초마다 한 줄씩 남기고, 두 번째 값으로 간격을 바꿀 수 있다.
+
+```
+[시각] PROCESS:이름 PID:번호 CPU:% MEM:% RSS:MB THREADS:개수 STATE:상태
+```
+
+경보를 보려면 monitor.sh 대신 watch.sh를 켠다. 두 번째 값에는 앱과 같은 MEMORY_LIMIT를 넣는다. 멈췄을 때 덤프를 뜨려면 gdb가 있어야 한다. (`sudo apt install gdb`) 우분투 기본 설정에서는 gdb를 붙이는 게 막혀 있을 수 있는데, 그때는 watch.sh를 sudo로 켠다.
+
+```bash
+./scripts/watch.sh watch_deadlock 512
+```
 
 ## 돌리면서 알게 된 것
 
