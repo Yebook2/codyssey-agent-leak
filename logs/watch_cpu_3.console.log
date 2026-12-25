@@ -1,0 +1,49 @@
+Script started on 2026-12-25 22:45:04+09:00 [COMMAND="timeout --foreground 0 bin/agent-leak-app" TERM="tmux-256color" TTY="/dev/pts/0" COLUMNS="165" LINES="29"]
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent' (uid=30033)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent/codyssey-agent-leak/logs/app
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=100%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-12-25 22:45:04,786 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-12-25 22:45:04,787 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 100%  		[ WARNING: Recommend Under 50% ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-12-25 22:45:06,796 [INFO] [CpuWorker] Started. Maximum CPU Limit: 100%
+2026-12-25 22:45:06,796 [INFO] [CpuWorker] Current Load: 5.00%
+2026-12-25 22:45:09,911 [INFO] [CpuWorker] Current Load: 5.41%
+2026-12-25 22:45:13,027 [INFO] [CpuWorker] Current Load: 11.11%
+2026-12-25 22:45:16,143 [INFO] [CpuWorker] Current Load: 15.22%
+2026-12-25 22:45:19,251 [INFO] [CpuWorker] Current Load: 20.30%
+2026-12-25 22:45:22,364 [INFO] [CpuWorker] Current Load: 29.77%
+2026-12-25 22:45:25,478 [INFO] [CpuWorker] Current Load: 32.59%
+2026-12-25 22:45:28,595 [INFO] [CpuWorker] Current Load: 39.10%
+2026-12-25 22:45:31,711 [INFO] [CpuWorker] Current Load: 47.60%
+2026-12-25 22:45:34,827 [INFO] [CpuWorker] Current Load: 55.96%
+2026-12-25 22:45:34,928 [CRITICAL] [CpuWorker] CPU Threshold Violated! (55.959999999999994%).
+
+>>> [SYSTEM] WATCHDOG: INITIATING EMERGENCY ABORT (SIGTERM) <<<
+
+Terminated
+
+Script done on 2026-12-25 22:45:34+09:00 [COMMAND_EXIT_CODE="143"]
+[run.sh] watch_cpu_3 종료코드=143 실행시간=30초

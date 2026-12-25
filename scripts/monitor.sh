@@ -1,6 +1,11 @@
 #!/bin/bash
 # agent-leak-app의 CPU, 메모리를 일정 간격으로 기록한다. 프로세스가 사라지면 끝난다.
 # 사용법: ./scripts/monitor.sh <이름> [간격(초), 기본 1]
+#
+# 한 줄 형식: [시각] PROCESS:이름 PID:번호 CPU:% MEM:% RSS:MB THREADS:개수 STATE:상태
+#   CPU   바로 앞 측정 이후로 쓴 비율 (코어 하나를 다 쓰면 100%)
+#   MEM   서버 전체 메모리에서 차지하는 비율
+#   STATE R은 실행 중, S는 자는 중
 cd "$(dirname "$0")/.." || exit 1
 
 out=logs/$1.monitor.log
